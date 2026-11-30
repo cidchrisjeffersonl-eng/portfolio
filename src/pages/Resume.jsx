@@ -15,6 +15,11 @@ export default function Resume() {
           <br />
           CISDP Certified · Cisco CCNA · DOST Backend Intern
         </p>
+        <p style={{ marginTop: "12px" }}>
+          Marikina City, Philippines · +63 924 554 2490
+          <br />
+          cidchrisjeffersonl@gmail.com
+        </p>
         <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
           <a href="/Chris_Jefferson_Cid_Resume.pdf" download className="btn btn-primary">
             Download PDF
@@ -109,7 +114,7 @@ export default function Resume() {
             <div className="timeline-date">2022 – 2026</div>
             <div className="timeline-content">
               <h4>BS Information Technology</h4>
-              <span>Far Eastern University Roosevelt — Marikina City</span>
+              <span>Far Eastern University (FEU) Roosevelt — Marikina City</span>
               <p>
                 Dean’s Lister — Second Honors, Second Semester AY 2022-2023 (GPA: 3.800). Coursework included Software Engineering, Web Development, Database Management, Systems Analysis, Computer Networks, and Information Security.
               </p>
@@ -122,7 +127,7 @@ export default function Resume() {
               <h4>Certifications</h4>
               <span>East West International Educational Specialist · Cisco Networking Academy</span>
               <p>
-                CISDP — Certified Information Security and Data Privacy Practitioner; CCNA: Enterprise Networking; CCNA: Switching/Routing; CCNAv7: Intro to Networks.
+                CISDP — Certified Information Security and Data Privacy Practitioner (Jul 2025); CCNA: Enterprise Networking (May 2025); CCNA: Switching/Routing (Feb 2025); CCNAv7: Intro to Networks (May 2025).
               </p>
             </div>
           </div>

@@ -4,18 +4,18 @@ export default function Projects() {
       emoji: "📊",
       title: "Smart Feedback Analytics",
       description:
-        "Preview of the Smart Feedback Analytics capstone dashboard, showing synthetic faculty-feedback data with sentiment breakdowns, AI-generated insights, risk flags, and theme clustering. The demo highlights the analytics interface and contains no real student or faculty data.",
-      tags: ["JavaScript", "Data Visualization", "NLP UI"],
+        "Sole-developer capstone faculty evaluation platform with 4 user roles, 6 CRUD modules, and a local-LLM action-plan generator with rule-based fallback. Secured with JWT, Zod, rate limiting, and 7 Jest security tests.",
+      tags: ["React", "Node.js", "TypeScript", "PostgreSQL", "Ollama"],
       github: "https://github.com/cidchrisjeffersonl-eng/smart-feedback-analytics",
       demo: "/edupulse-ai-demo.html",
       featured: true,
     },
     {
       emoji: "👗",
-      title: "FITCHEQUE",
+      title: "Fit Cheque",
       description:
-        "Live storefront for curated pre-loved fashion, featuring new arrivals, a product collection, a shopping cart, and customer sign-in. A polished shopping experience centered on giving second-hand pieces a new life.",
-      tags: ["E-commerce", "Pre-loved Fashion", "Online Store"],
+        "Online store with a product catalog, cart, user sign-in and registration, profiles, and an admin dashboard, built with React (Vite), Node.js/Express, and Supabase.",
+      tags: ["React (Vite)", "Node.js/Express", "Supabase"],
       github: null,
       demo: "https://fitcheque.store",
       demoLabel: "Visit Site",
@@ -24,7 +24,7 @@ export default function Projects() {
       emoji: "✨",
       title: "Constellation Studio",
       description:
-        "An interactive generative art piece — click to place stars, drag between them to draw constellations, with ambient drifting stars and shooting stars streaking through in the background. Built as a canvas/animation showcase, exploring the kind of motion and visual polish used in animated hero sections.",
+        "Generative art canvas where users place stars and draw constellations, with drifting stars and shooting stars in the background.",
       tags: ["JavaScript", "Canvas API", "Animation"],
       github: null,
       demo: "/constellation-studio.html",
@@ -32,10 +32,10 @@ export default function Projects() {
 
     {
       emoji: "🌼",
-      title: "Maison Éclair",
+      title: "Maison Eclair",
       description:
-        "Editorial-style landing page for a fictional Parisian pâtisserie, featuring its story, pastry menu, location, and hours. A visual design study—not a real bakery or booking service.",
-      tags: ["HTML/CSS", "Scroll Animation", "Editorial Design"],
+        "Editorial-style web page with scroll-driven animation.",
+      tags: ["HTML/CSS", "Editorial Design"],
       github: null,
       demo: "/maison-eclair.html",
     },
@@ -43,8 +43,8 @@ export default function Projects() {
       emoji: "☀️",
       title: "Solar Materials Estimator",
       description:
-        "Portfolio-only solar sizing estimator that turns a monthly electric bill and system choices into a rough system size, panel and equipment estimates, and indicative cost range. Estimates are preliminary and require an on-site assessment before purchase.",
-      tags: ["JavaScript", "HTML/CSS", "Solar sizing logic"],
+        "Client demo that converts a household's monthly electric bill into a ballpark solar system size, including panel count, inverter rating, mounting and cabling estimate, and hybrid battery sizing.",
+      tags: ["JavaScript", "HTML/CSS", "Planned Launch 2027"],
       github: null,
       demo: "/solar-estimator.html",
     },
@@ -52,17 +52,17 @@ export default function Projects() {
       emoji: "🏥",
       title: "Clinic Appointment Booking System",
       description:
-        "Interactive, multi-step appointment-booking prototype for a fictional dermatology clinic. Visitors choose a visit type and provider, select a date and time, and enter contact details; the demo is not connected to a live clinic.",
-      tags: ["HTML", "CSS", "JavaScript"],
+        "Freelance scheduling system for a 5-person dermatology clinic team, supporting more than 3 service categories.",
+      tags: ["React", "Node.js", "PostgreSQL"],
       github: null,
       demo: "/clinic-booking-demo.html",
     },
     {
       emoji: "📋",
-      title: "Client Management System (CRM)",
+      title: "Events Styling CRM",
       description:
-        "Demo CRM dashboard for a fictional styling studio, with searchable client records, a client detail drawer, and an event calendar. It is a portfolio piece, not a real client system.",
-      tags: ["JavaScript", "Dashboard UI", "Data Filtering"],
+        "Freelance client management dashboard replacing spreadsheets and tracking 20+ clients with booking history.",
+      tags: ["Web Application", "CRM", "Client Tracking"],
       github: null,
       demo: "/crm-dashboard-demo.html",
     },
@@ -70,8 +70,8 @@ export default function Projects() {
       emoji: "📦",
       title: "Order Management System",
       description:
-        "Order-fulfillment dashboard prototype for a fictional online reseller, showing sample orders, buyers, items, tracking codes, and shipment stages. It is a visual workflow demo, not connected to live order data or email notifications.",
-      tags: ["JavaScript", "Custom UI", "State Animation"],
+        "Freelance reseller system that automated order status updates and email notifications, reducing manual follow-ups.",
+      tags: ["Web Application", "Order Automation", "Notifications"],
       github: null,
       demo: "/order-tracking-demo.html",
     },
@@ -79,8 +79,8 @@ export default function Projects() {
       emoji: "☕",
       title: "Lurk POS System",
       description:
-        "Cafe point-of-sale and inventory system with order entry, shared stock tracking, staff-attributed activity, supplier-order controls, and closing-count reconciliation. Staff PINs identify who handled each action; they are not a security lock.",
-      tags: ["JavaScript", "Shared Database", "POS System"],
+        "Cafe POS and inventory system with live shared stock across devices, staff PIN login and activity logs, simulated supplier auto-reordering, and nightly closing-count reconciliation.",
+      tags: ["JavaScript", "Real-time Database", "POS System"],
       github: null,
       demo: "/lurk-pos-demo.html",
     },
@@ -88,8 +88,8 @@ export default function Projects() {
       emoji: "🍎",
       title: "Apple Game Dark Mode",
       description:
-        "eyes hurting in light mode",
-      tags: ["game"],
+        "A dark-mode interactive canvas game about selecting rectangles of apples that add up to 10.",
+      tags: ["JavaScript", "Canvas API", "Game"],
       github: null,
       demo: "/fruit-box-dark.html",
     },

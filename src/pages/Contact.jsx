@@ -40,7 +40,7 @@ export default function Contact() {
             <div className="contact-icon">📱</div>
             <div>
               <h4>Phone</h4>
-              <p>+63 910 767 9273</p>
+              <p>+63 924 554 2490</p>
             </div>
           </div>
 
