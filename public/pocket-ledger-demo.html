@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ecece2">
+    <title>Pocket Ledger / Browser Preview</title>
+    <link rel="stylesheet" href="/pocket-ledger-demo.css">
+    <script src="/pocket-ledger-demo.js" defer></script>
+    <script src="/demo-navigation.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="/">CC <span>/</span> POCKET LEDGER</a>
+      <span class="local-label"><i></i> BROWSER PREVIEW / LOCAL DATA</span>
+    </header>
+
+    <main class="ledger">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">PERSONAL FINANCE / 001</p>
+          <h1>Know where<br>your money goes<span>.</span></h1>
+          <p class="intro-copy">A simple, private ledger for everyday income and expenses.</p>
+        </div>
+        <div class="period">
+          <span class="eyebrow">CURRENT PERIOD</span>
+          <strong id="current-month"></strong>
+          <span class="storage-label">Saved only in this browser</span>
+        </div>
+      </section>
+
+      <section class="summary" aria-label="Budget summary">
+        <article class="summary-card balance-card">
+          <span class="eyebrow">TOTAL BALANCE</span>
+          <strong id="total-balance">₱0.00</strong>
+          <span>All recorded time</span>
+        </article>
+        <article class="summary-card">
+          <span class="eyebrow">INCOME / THIS MONTH</span>
+          <strong id="monthly-income">₱0.00</strong>
+          <span>Money received</span>
+        </article>
+        <article class="summary-card">
+          <span class="eyebrow">EXPENSES / THIS MONTH</span>
+          <strong id="monthly-expenses">₱0.00</strong>
+          <span>Money spent</span>
+        </article>
+      </section>
+
+      <section class="work-area">
+        <form class="panel entry-form" id="entry-form">
+          <p class="eyebrow">NEW RECORD / 01</p>
+          <h2>Add transaction</h2>
+          <label for="description">Description</label>
+          <input id="description" name="description" maxlength="80" placeholder="e.g. Grocery run" required>
+          <div class="form-pair">
+            <div>
+              <label for="amount">Amount / PHP</label>
+              <input id="amount" name="amount" type="number" min="0.01" max="999999999" step="0.01" placeholder="0.00" required>
+            </div>
+            <div>
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+          </div>
+          <label for="category">Category</label>
+          <input id="category" name="category" maxlength="40" placeholder="e.g. Food, Salary" required>
+          <label for="kind">Type</label>
+          <select id="kind" name="kind">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <button class="add-button" type="submit">Add to ledger <span aria-hidden="true">↗</span></button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="panel transactions" aria-labelledby="transactions-title">
+          <div class="transactions-head">
+            <div>
+              <p class="eyebrow">ACTIVITY / 02</p>
+              <h2 id="transactions-title">Transactions</h2>
+            </div>
+            <span class="count" id="record-count">00 RECORDS</span>
+          </div>
+          <div class="transaction-list" id="transaction-list"></div>
+          <div class="empty-state" id="empty-state">
+            <span aria-hidden="true">＋</span>
+            <strong>Your ledger is empty.</strong>
+            <p>Add your first income or expense to get started.</p>
+          </div>
+        </section>
+      </section>
+
+      <p class="privacy-note"><span aria-hidden="true">●</span> This browser preview stores sample entries in local storage on this device. It does not connect to a bank.</p>
+    </main>
+  </body>
+</html>

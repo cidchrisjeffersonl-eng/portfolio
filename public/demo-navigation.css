@@ -1,0 +1,34 @@
+.demo-return-link {
+  position: fixed;
+  z-index: 2147483647;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: max(16px, env(safe-area-inset-left));
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: 1px solid #172019;
+  background: #c5ee39;
+  box-shadow: 4px 4px 0 #172019;
+  color: #172019;
+  font: 600 11px/1 "IBM Plex Mono", Consolas, monospace;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.demo-return-link span:first-child {
+  font-size: 18px;
+}
+
+.demo-return-link:hover,
+.demo-return-link:focus-visible {
+  background: #172019;
+  color: #f7f7ef;
+}
+
+.demo-return-link:focus-visible {
+  outline: 2px solid #a8432d;
+  outline-offset: 3px;
+}

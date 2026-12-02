@@ -10,6 +10,8 @@ export type Project = {
   deliveredToClient?: boolean;
   forFun?: boolean;
   status?: string;
+  featuredOnHome?: boolean;
+  homeOrder?: number;
 };
 
 export const projects: Project[] = [
@@ -27,9 +29,13 @@ export const projects: Project[] = [
     emoji: "💸",
     title: "Pocket Ledger",
     description:
-      "Local-first personal budget tracker built with C# and ASP.NET Core Razor Pages. Records income and expenses, calculates monthly totals, and persists entries to a local JSON file. Functional local prototype; not deployed.",
+      "C# and ASP.NET Core budget-tracker prototype with a separate browser preview for recording income and expenses. The preview saves only to this browser; the .NET app is a local prototype, not deployed.",
     tags: ["C#", ".NET 10", "ASP.NET Core", "JSON storage"],
     status: "Local prototype",
+    demo: "/pocket-ledger-demo.html",
+    demoLabel: "Browser Preview",
+    featuredOnHome: true,
+    homeOrder: 2,
   },
   {
     emoji: "👗",
@@ -39,6 +45,8 @@ export const projects: Project[] = [
     tags: ["React (Vite)", "Node.js/Express", "Supabase"],
     demo: "https://fitcheque.store",
     demoLabel: "Visit Site",
+    featuredOnHome: true,
+    homeOrder: 1,
   },
   {
     emoji: "✨",
@@ -64,6 +72,8 @@ export const projects: Project[] = [
       "Client demo that converts a household's monthly electric bill into a ballpark solar system size, including panel count, inverter rating, mounting and cabling estimate, and hybrid battery sizing.",
     tags: ["JavaScript", "HTML/CSS", "Planned Launch 2027"],
     demo: "/solar-estimator.html",
+    featuredOnHome: true,
+    homeOrder: 3,
   },
   {
     emoji: "🏥",
