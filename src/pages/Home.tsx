@@ -1,36 +1,89 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Code2 } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Code2, Crosshair } from "lucide-react";
 import { Link } from "react-router-dom";
 import { buttonVariants } from "../components/ui/button-variants";
 
 const stats = [
-  ["3", "Client Web Systems Delivered"],
-  ["8+", "REST API Endpoints Built"],
-  ["4", "Certifications Earned"],
-  ["4", "User Roles in Capstone"],
+  ["03", "Client systems"],
+  ["08+", "REST endpoints"],
+  ["04", "Certifications"],
+  ["04", "Capstone roles"],
 ];
+
+function SignalMap() {
+  return (
+    <motion.div
+      className="relative mx-auto w-full max-w-[470px] border border-bright/30 bg-panel p-4 shadow-[12px_12px_0_0_rgba(23,32,25,0.12)] sm:p-6"
+      initial={{ opacity: 0, scale: 0.96, rotate: 1.5 }}
+      animate={{ opacity: 1, scale: 1, rotate: 0 }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
+    >
+      <div className="mb-3 flex items-center justify-between border-b border-border pb-3 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+        <span className="inline-flex items-center gap-2"><Crosshair size={13} /> System map / 01</span>
+        <span>Marikina City / PH</span>
+      </div>
+      <div className="crosshair relative aspect-square overflow-hidden border border-border bg-[#eff0e6]">
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(23,32,25,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(23,32,25,0.07)_1px,transparent_1px)] bg-size-[24px_24px]" />
+        <svg
+          aria-label="Abstract map connecting backend, interface, and delivery systems"
+          className="absolute inset-0 size-full"
+          role="img"
+          viewBox="0 0 400 400"
+        >
+          <circle cx="200" cy="200" r="152" fill="none" stroke="#aab19f" strokeDasharray="2 7" />
+          <circle cx="200" cy="200" r="112" fill="none" stroke="#c7cabb" />
+          <circle cx="200" cy="200" r="70" fill="none" stroke="#aab19f" strokeDasharray="5 5" />
+          <path d="M48 200h304M200 48v304M92 92l216 216M308 92 92 308" stroke="#aab19f" strokeWidth="1" />
+          <path d="M77 252 138 252 180 173 253 173 319 102" fill="none" stroke="#172019" strokeWidth="2" />
+          <path d="M132 297 178 297 218 236 284 236" fill="none" stroke="#d76648" strokeWidth="2" />
+          <circle cx="138" cy="252" r="6" fill="#c5ee39" stroke="#172019" strokeWidth="2" />
+          <circle cx="253" cy="173" r="6" fill="#c5ee39" stroke="#172019" strokeWidth="2" />
+          <circle cx="319" cy="102" r="6" fill="#d76648" stroke="#172019" strokeWidth="2" />
+          <circle cx="218" cy="236" r="5" fill="#172019" />
+          <circle cx="200" cy="200" r="28" fill="#172019" />
+        </svg>
+        <div className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center text-green">
+          <Code2 aria-hidden="true" size={23} />
+        </div>
+        <span className="absolute left-[17%] top-[61%] bg-panel px-1.5 py-1 font-mono text-[8px] uppercase tracking-wider text-bright">API</span>
+        <span className="absolute left-[59%] top-[40%] bg-panel px-1.5 py-1 font-mono text-[8px] uppercase tracking-wider text-bright">UI</span>
+        <span className="absolute right-[9%] top-[20%] bg-panel px-1.5 py-1 font-mono text-[8px] uppercase tracking-wider text-amber">Ship</span>
+        <span className="absolute bottom-3 right-3 font-mono text-[8px] text-muted">FIG 01 / WORKFLOW</span>
+      </div>
+      <div className="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-muted">
+        <span>Trace: idea → interface → operation</span>
+        <span>● Live</span>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function Home() {
   return (
-    <section className="flex min-h-[calc(100vh-7rem)] items-center px-6 py-16">
-      <div className="mx-auto w-full max-w-5xl">
+    <section className="page-shell py-10 sm:py-14">
+      <div className="mb-10 flex items-center justify-between border-b border-bright/20 pb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted sm:mb-14">
+        <span>Field notes / 2026</span>
+        <span>Portfolio index <span className="text-amber">001—010</span></span>
+      </div>
+
+      <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.5 }}
         >
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-green/30 bg-green/10 px-4 py-1.5 text-xs font-semibold text-green">
-            <span className="size-2 rounded-full bg-green shadow-[0_0_8px_var(--green)]" />
-            Available for Work
-          </div>
-          <h1 className="text-xl font-medium text-muted">
-            Hi, I&apos;m
-            <span className="mt-2 block text-4xl font-extrabold text-bright sm:text-5xl">
-              Chris Jefferson
+          <p className="eyebrow flex items-center gap-2">
+            <span className="inline-block size-2 bg-amber" />
+            Full Stack Developer / Marikina City, PH
+          </p>
+          <h1 className="mt-6 max-w-3xl text-5xl font-bold leading-[0.98] tracking-[-0.07em] text-bright sm:text-6xl xl:text-7xl">
+            Software for the{" "}
+            <span className="inline-block border-b-[8px] border-green pb-0 sm:border-b-[10px]">
+              real world
             </span>
-            <span className="mt-2 block text-xl text-muted">Full Stack Developer</span>
+            <span className="block">in motion.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-sm leading-8 text-muted">
+          <p className="mt-7 max-w-xl text-sm leading-7 text-foreground sm:text-base sm:leading-8">
             Full Stack Developer and recent BSIT graduate with hands-on experience
             designing, developing, testing, and maintaining web applications. From a
             backend internship at DOST to freelance systems delivered end to end for
@@ -39,32 +92,32 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/projects" className={buttonVariants()}>
-              View My Work <ArrowRight aria-hidden="true" size={16} />
+              Explore selected work <ArrowRight aria-hidden="true" size={15} />
             </Link>
-            <Link to="/contact" className={buttonVariants({ variant: "accent" })}>
-              Hire Me
+            <Link to="/contact" className={buttonVariants({ variant: "outline" })}>
+              Start a conversation <ArrowDownRight aria-hidden="true" size={15} />
             </Link>
-            <a
-              href="https://github.com/cidchrisjeffersonl-eng"
-              target="_blank"
-              rel="noreferrer"
-              className={buttonVariants({ variant: "outline" })}
-            >
-              <Code2 aria-hidden="true" size={16} /> GitHub
-            </a>
           </div>
+          <p className="eyebrow mt-6">Chris Jefferson Cid <span className="px-1 text-amber">/</span> BSIT 2026</p>
         </motion.div>
 
-        <div className="mt-14 grid grid-cols-2 gap-6 border-t border-border pt-7 sm:grid-cols-4">
+        <SignalMap />
+      </div>
+
+      <div className="mt-14 border-y border-bright/25 sm:mt-20">
+        <div className="grid grid-cols-2 sm:grid-cols-4">
           {stats.map(([value, label], index) => (
             <motion.div
+              className={`relative px-4 py-5 sm:px-6 sm:py-7 ${index % 2 === 0 ? "border-r" : ""} ${index < 2 ? "border-b sm:border-b-0" : ""} border-border sm:border-r last:border-r-0`}
               key={label}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 + index * 0.08, duration: 0.3 }}
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.06, duration: 0.25 }}
             >
-              <div className="text-2xl font-extrabold text-green">{value}</div>
-              <div className="mt-1 text-xs leading-5 text-muted">{label}</div>
+              <span className="eyebrow">{String(index + 1).padStart(2, "0")} / Record</span>
+              <div className="mt-2 text-3xl font-bold tracking-[-0.06em] text-bright sm:text-4xl">{value}</div>
+              <div className="mt-1 font-mono text-[9px] uppercase tracking-wider text-muted">{label}</div>
             </motion.div>
           ))}
         </div>

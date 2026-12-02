@@ -57,12 +57,17 @@ const categories: SkillCategory[] = [
 
 export default function Skills() {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-green">$ Tech Stack</p>
-      <h1 className="text-3xl font-extrabold text-bright">Skills</h1>
-      <p className="mb-10 mt-3 max-w-2xl text-sm leading-7 text-muted">
-        Technologies and tools I use to design, build, and ship production systems.
-      </p>
+    <section className="page-shell">
+      <div className="mb-12 grid gap-6 border-b border-bright/25 pb-6 sm:grid-cols-[1fr_auto] sm:items-end">
+        <div>
+          <p className="eyebrow mb-3">04 / Instrument panel</p>
+          <h1 className="section-title">Tools of<br />the trade.</h1>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-foreground">
+            Technologies and tools I use to design, build, and ship production systems.
+          </p>
+        </div>
+        <p className="eyebrow sm:text-right">7 domains<br />Field-tested</p>
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map((category, index) => {
@@ -75,17 +80,22 @@ export default function Skills() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ delay: (index % 3) * 0.05, duration: 0.25 }}
             >
-              <Card className="h-full transition-colors hover:border-border-bright">
+              <Card className="group relative h-full overflow-hidden rounded-none border-bright/20 transition-all hover:-translate-y-0.5 hover:border-bright hover:shadow-[5px_5px_0_0_rgba(23,32,25,0.12)]">
+                <span className="absolute right-4 top-4 font-mono text-[9px] text-amber">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <CardHeader className="pb-3">
-                  <CardTitle className="flex items-center gap-2 text-sm">
-                    <Icon aria-hidden="true" className="text-green" size={17} />
+                  <CardTitle className="flex items-center gap-3 text-sm">
+                    <span className="grid size-9 place-items-center border border-bright bg-green text-bright">
+                      <Icon aria-hidden="true" size={17} />
+                    </span>
                     {category.title}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="flex flex-wrap gap-1.5">
+                <CardContent className="flex flex-wrap gap-1.5 pb-5">
                   {category.skills.map((skill) => (
                     <span
-                      className="rounded border border-border bg-background px-2 py-1 text-[11px] text-foreground"
+                      className="border border-border bg-background px-2 py-1 font-mono text-[9px] leading-4 text-foreground transition-colors group-hover:border-border-bright"
                       key={skill}
                     >
                       {skill}

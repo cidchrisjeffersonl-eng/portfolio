@@ -5,9 +5,9 @@ import { Card, CardHeader, CardTitle } from "../components/ui/card";
 
 function SectionHeading({ label, title }: { label: string; title: string }) {
   return (
-    <div className="mb-7">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-green">$ {label}</p>
-      <h2 className="text-2xl font-bold text-bright">{title}</h2>
+    <div className="mb-7 border-b border-bright/25 pb-3">
+      <p className="eyebrow mb-2">{label}</p>
+      <h2 className="text-2xl font-bold tracking-tight text-bright">{title}</h2>
     </div>
   );
 }
@@ -24,12 +24,12 @@ function TimelineItem({
   children: ReactNode;
 }) {
   return (
-    <div className="grid gap-2 sm:grid-cols-[130px_1fr] sm:gap-5">
-      <div className="pt-1 text-left text-xs font-bold text-green sm:text-right">{date}</div>
-      <div className="relative border-l border-border pl-5 before:absolute before:-left-[5px] before:top-1.5 before:size-2 before:rounded-full before:bg-green before:shadow-[0_0_8px_var(--green)]">
-        <h3 className="font-bold text-bright">{title}</h3>
-        <p className="text-xs leading-6 text-muted">{subtitle}</p>
-        <div className="mt-2 space-y-2 text-xs leading-6 text-muted">{children}</div>
+    <div className="grid gap-2 sm:grid-cols-[145px_1fr] sm:gap-6">
+      <div className="eyebrow pt-1 text-amber">{date}</div>
+      <div className="relative border-l border-border-bright/50 pl-5 before:absolute before:-left-[4px] before:top-1 before:size-2 before:bg-amber">
+        <h3 className="font-semibold tracking-tight text-bright">{title}</h3>
+        <p className="font-mono text-[10px] uppercase leading-6 tracking-wide text-muted">{subtitle}</p>
+        <div className="mt-2 space-y-2 text-xs leading-6 text-foreground">{children}</div>
       </div>
     </div>
   );
@@ -37,41 +37,54 @@ function TimelineItem({
 
 export default function Resume() {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-16 text-center sm:py-20">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-green">$ Resume</p>
-      <h1 className="text-3xl font-extrabold text-bright">My Resume</h1>
-      <p className="mb-9 mt-3 text-sm text-muted">Download my latest resume or view it online.</p>
-
-      <Card className="mx-auto mb-14 max-w-3xl">
-        <CardHeader className="items-center px-6 py-10">
-          <FileText aria-hidden="true" className="mb-2 text-green" size={40} />
-          <CardTitle className="text-xl">Chris Jefferson L. Cid</CardTitle>
-          <p className="text-sm leading-7 text-muted">
-            Full Stack Developer · BSIT Graduate 2026
-            <br />
-            CISDP Certified · Cisco CCNA · DOST Backend Intern
-            <br />
-            Marikina City, Philippines · +63 924 554 2490
-            <br />
-            cidchrisjeffersonl@gmail.com
+    <section className="page-shell">
+      <header className="mb-12 grid gap-8 border-b border-bright/25 pb-7 sm:grid-cols-[1fr_auto] sm:items-end">
+        <div>
+          <p className="eyebrow mb-3">05 / Credentials</p>
+          <h1 className="section-title">Work log<br />&amp; education.</h1>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-foreground">
+            Full Stack Developer · BSIT Graduate 2026 · CISDP Certified · Cisco CCNA
           </p>
-          <div className="mt-3 flex flex-wrap justify-center gap-3">
-            <a href="/Chris_Jefferson_Cid_Resume.pdf" download className={buttonVariants()}>
-              <Download aria-hidden="true" size={16} /> Download PDF
-            </a>
+        </div>
+        <a
+          href="/Chris_Jefferson_Cid_Resume.pdf"
+          download
+          className={buttonVariants({ variant: "default" })}
+        >
+          <Download aria-hidden="true" size={15} /> Download resume PDF
+        </a>
+      </header>
+
+      <div className="grid items-start gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+        <aside className="lg:sticky lg:top-28">
+          <Card className="crosshair rounded-none border-bright/30 p-5 shadow-[7px_7px_0_0_rgba(23,32,25,0.12)] sm:p-7">
+            <CardHeader className="p-0">
+              <span className="mb-5 grid size-12 place-items-center border border-bright bg-green text-bright">
+                <FileText aria-hidden="true" size={20} />
+              </span>
+              <p className="eyebrow">Curriculum vitae / 001</p>
+              <CardTitle className="mt-2 text-2xl tracking-tight">Chris Jefferson L. Cid</CardTitle>
+            </CardHeader>
+            <div className="mt-5 border-t border-border pt-4 text-xs leading-6 text-muted">
+              <p>Marikina City, Philippines</p>
+              <p>+63 924 554 2490</p>
+              <p>cidchrisjeffersonl@gmail.com</p>
+            </div>
             <a
               href="https://linkedin.com/in/chris-jefferson-cid-5850b2399"
               target="_blank"
               rel="noreferrer"
-              className={buttonVariants({ variant: "outline" })}
+              className={`${buttonVariants({ variant: "outline", size: "sm" })} mt-5 w-full`}
             >
-              <LinkIcon aria-hidden="true" size={16} /> View LinkedIn
+              <LinkIcon aria-hidden="true" size={14} /> LinkedIn profile
             </a>
-          </div>
-        </CardHeader>
-      </Card>
+          </Card>
+          <p className="eyebrow mt-5 max-w-xs leading-6">
+            A concise record of shipped systems, formal training, and field practice.
+          </p>
+        </aside>
 
-      <div className="space-y-14 text-left">
+        <div className="space-y-14">
         <section>
           <SectionHeading label="Experience" title="Work History" />
           <div className="space-y-7">
@@ -161,6 +174,7 @@ export default function Resume() {
             </TimelineItem>
           </div>
         </section>
+        </div>
       </div>
     </section>
   );

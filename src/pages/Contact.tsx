@@ -1,7 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { Code2, Link as LinkIcon, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Code2, Link as LinkIcon, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "../components/ui/button";
-import { Card, CardContent } from "../components/ui/card";
+import { Card } from "../components/ui/card";
 
 type ContactForm = {
   name: string;
@@ -65,86 +65,106 @@ export default function Contact() {
   }
 
   return (
-    <section className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-green">$ Get In Touch</p>
-      <h1 className="text-3xl font-extrabold text-bright">Contact Me</h1>
-      <p className="mb-10 mt-3 text-sm leading-7 text-muted">
-        Open to junior software engineer roles and freelance projects. Let&apos;s talk.
-      </p>
+    <section className="page-shell">
+      <div className="mb-12 border-b border-bright/25 pb-6">
+        <p className="eyebrow mb-3">06 / Open channel</p>
+        <h1 className="section-title">Good work<br />starts somewhere.</h1>
+        <p className="mt-4 max-w-xl text-sm leading-7 text-foreground">
+          Open to junior software engineer roles and freelance projects. Let&apos;s talk.
+        </p>
+      </div>
 
-      <div className="grid gap-10 md:grid-cols-2 md:gap-14">
-        <div className="space-y-3">
-          {contactItems.map((item) => {
-            const Icon = item.icon;
-            const content = (
-              <Card className="transition-colors hover:border-border-bright">
-                <CardContent className="flex items-center gap-4 p-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-border-bright bg-background text-green">
-                    <Icon aria-hidden="true" size={18} />
+      <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div>
+          <p className="eyebrow mb-4">Direct coordinates</p>
+          <div className="border-t border-bright/25">
+            {contactItems.map((item) => {
+              const Icon = item.icon;
+              const content = (
+                <div className="group flex items-center gap-4 border-b border-border py-4 transition-colors hover:bg-green/20">
+                  <span className="grid size-10 shrink-0 place-items-center border border-border-bright bg-panel text-bright transition-colors group-hover:border-bright group-hover:bg-green">
+                    <Icon aria-hidden="true" size={17} />
                   </span>
-                  <span className="min-w-0">
-                    <span className="block text-xs font-bold text-green">{item.title}</span>
-                    <span className="block break-words text-sm text-muted">{item.value}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="eyebrow block text-[9px]">{item.title}</span>
+                    <span className="mt-1 block break-words text-sm text-bright">{item.value}</span>
                   </span>
-                </CardContent>
-              </Card>
-            );
-            return item.href ? (
-              <a
-                className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green"
-                href={item.href}
-                key={item.title}
-                target={item.href.startsWith("http") ? "_blank" : undefined}
-                rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-              >
-                {content}
-              </a>
-            ) : (
-              <div key={item.title}>{content}</div>
-            );
-          })}
+                  <ArrowUpRight aria-hidden="true" className="text-amber" size={14} />
+                </div>
+              );
+              return item.href ? (
+                <a
+                  className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber"
+                  href={item.href}
+                  key={item.title}
+                  target={item.href.startsWith("http") ? "_blank" : undefined}
+                  rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+                >
+                  {content}
+                </a>
+              ) : (
+                <div key={item.title}>{content}</div>
+              );
+            })}
+          </div>
+          <p className="eyebrow mt-6 max-w-sm leading-6">
+            Based in Marikina City, Philippines.
+          </p>
         </div>
 
-        <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
-          <label className="sr-only" htmlFor="contact-name">Your Name</label>
-          <input
-            className="rounded-md border border-border bg-panel px-3.5 py-3 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-green focus:ring-2 focus:ring-green/10"
-            id="contact-name"
-            name="name"
-            placeholder="Your Name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
-          <label className="sr-only" htmlFor="contact-email">Your Email</label>
-          <input
-            className="rounded-md border border-border bg-panel px-3.5 py-3 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-green focus:ring-2 focus:ring-green/10"
-            id="contact-email"
-            name="email"
-            type="email"
-            placeholder="Your Email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-          <label className="sr-only" htmlFor="contact-message">Your Message</label>
-          <textarea
-            className="min-h-36 resize-y rounded-md border border-border bg-panel px-3.5 py-3 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-green focus:ring-2 focus:ring-green/10"
-            id="contact-message"
-            name="message"
-            placeholder="Your Message"
-            rows={6}
-            value={formData.message}
-            onChange={handleChange}
-            required
-          />
-          <Button type="submit">Send Message</Button>
-          {submitted && (
-            <p className="text-xs text-green" role="status">
-              Opening your email client...
-            </p>
-          )}
-        </form>
+        <Card className="rounded-none border-bright/25 p-5 shadow-[7px_7px_0_0_rgba(23,32,25,0.1)] sm:p-8">
+          <div className="mb-6 flex items-start justify-between border-b border-border pb-4">
+            <div>
+              <p className="eyebrow mb-2">Transmission form / 01</p>
+              <h2 className="text-xl font-semibold tracking-tight text-bright">Send a message</h2>
+            </div>
+            <span className="grid size-9 place-items-center border border-bright bg-green text-bright">
+              <ArrowDownRight aria-hidden="true" size={15} />
+            </span>
+          </div>
+          <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+            <label className="eyebrow" htmlFor="contact-name">01 / Your name</label>
+            <input
+              className="border border-border bg-background px-3.5 py-3 text-sm text-bright outline-none transition placeholder:text-muted/70 focus:border-bright focus:ring-2 focus:ring-amber/20"
+              id="contact-name"
+              name="name"
+              placeholder="Name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
+            <label className="eyebrow" htmlFor="contact-email">02 / Email address</label>
+            <input
+              className="border border-border bg-background px-3.5 py-3 text-sm text-bright outline-none transition placeholder:text-muted/70 focus:border-bright focus:ring-2 focus:ring-amber/20"
+              id="contact-email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+            <label className="eyebrow" htmlFor="contact-message">03 / Message</label>
+            <textarea
+              className="min-h-36 resize-y border border-border bg-background px-3.5 py-3 text-sm text-bright outline-none transition placeholder:text-muted/70 focus:border-bright focus:ring-2 focus:ring-amber/20"
+              id="contact-message"
+              name="message"
+              placeholder="What are you building?"
+              rows={6}
+              value={formData.message}
+              onChange={handleChange}
+              required
+            />
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Button type="submit">Send transmission <ArrowDownRight aria-hidden="true" size={14} /></Button>
+              {submitted && (
+                <p className="text-xs text-bright" role="status">
+                  Opening your email client...
+                </p>
+              )}
+            </div>
+          </form>
+        </Card>
       </div>
     </section>
   );

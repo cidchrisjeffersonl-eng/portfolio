@@ -2,6 +2,9 @@
 
 Personal portfolio built with React, TypeScript, and Vite.
 
+The visual direction is an industrial field atlas: warm grid paper, ink-heavy
+type, signal-lime markers, and schematic project diagrams.
+
 ## Stack
 
 - **Framework:** React + TypeScript
