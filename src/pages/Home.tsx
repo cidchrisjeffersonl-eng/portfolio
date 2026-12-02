@@ -67,9 +67,9 @@ function SignalMap() {
 }
 
 export default function Home() {
-  const clientProjects = projects.filter(
-    (project) => project.deliveredToClient,
-  );
+  const featuredProjects = projects
+    .filter((project) => project.featuredOnHome)
+    .sort((first, second) => (first.homeOrder ?? 0) - (second.homeOrder ?? 0));
 
   return (
     <section className="page-shell py-10 sm:py-14">
@@ -124,11 +124,9 @@ export default function Home() {
       <section className="mt-16 border-t border-bright/25 pt-8 sm:mt-20 sm:pt-10">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow mb-2">
-              Client projects / {String(clientProjects.length).padStart(2, "0")} delivered
-            </p>
+            <p className="eyebrow mb-2">Selected projects / 01—03</p>
             <h2 className="text-3xl font-bold tracking-[-0.06em] text-bright sm:text-4xl">
-              Built for real work.
+              A few things I’ve built.
             </h2>
           </div>
           <Link to="/projects" className={buttonVariants({ variant: "outline", size: "sm" })}>
@@ -136,19 +134,37 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
-          {clientProjects.map((project, index) => (
-            <Card className="flex h-full flex-col rounded-none" key={project.title}>
-              <CardHeader className="pb-3">
+        <div
+          aria-label="Featured projects; scroll horizontally to explore"
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-5"
+          role="region"
+          tabIndex={0}
+        >
+          {featuredProjects.map((project, index) => (
+            <Card
+              className="group relative flex w-[min(86vw,390px)] flex-none snap-start flex-col rounded-none transition-[border-color,box-shadow] hover:border-bright hover:shadow-[7px_7px_0_0_rgba(23,32,25,0.14)] sm:w-[min(60vw,430px)] lg:w-[min(38vw,410px)]"
+              key={project.title}
+            >
+              {project.demo && (
+                <a
+                  aria-label={`${project.demoLabel ?? "Live Demo"}: ${project.title}`}
+                  className="absolute inset-0 z-20"
+                  href={project.demo}
+                  rel={project.demo.startsWith("http") ? "noreferrer" : undefined}
+                  target={project.demo.startsWith("http") ? "_blank" : undefined}
+                />
+              )}
+              <CardHeader className="relative z-30 pb-3 pointer-events-none">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="eyebrow text-[9px]">
-                    Client delivery / {String(index + 1).padStart(2, "0")}
+                    {String(index + 1).padStart(2, "0")} /{" "}
+                    {project.status ?? (project.deliveredToClient ? "Client delivery" : "Featured work")}
                   </span>
                   <span aria-hidden="true" className="text-2xl">{project.emoji}</span>
                 </div>
                 <CardTitle className="text-lg">{project.title}</CardTitle>
               </CardHeader>
-              <CardContent className="flex-1">
+              <CardContent className="relative z-30 flex-1 pointer-events-none">
                 <CardDescription className="text-xs leading-6">
                   {project.description}
                 </CardDescription>
@@ -164,7 +180,7 @@ export default function Home() {
                 </div>
               </CardContent>
               {project.demo && (
-                <CardFooter className="pt-1">
+                <CardFooter className="relative z-30 pt-1 pointer-events-auto">
                   <a
                     className={buttonVariants({ variant: "accent", size: "sm" })}
                     href={project.demo}
@@ -179,8 +195,9 @@ export default function Home() {
             </Card>
           ))}
         </div>
-        <p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-muted">
-          For mini-games and personal design experiments, explore the full archive.
+        <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted">
+          Swipe or scroll to explore <span className="px-1 text-amber">/</span>{" "}
+          For mini-games and experiments, open the full archive.
         </p>
       </section>
     </section>
