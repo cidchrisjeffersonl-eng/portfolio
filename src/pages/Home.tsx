@@ -4,17 +4,9 @@ import {
   ArrowRight,
   Code2,
   Crosshair,
-  ExternalLink,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { buttonVariants } from "../components/ui/button-variants";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "../components/ui/card";
 import { projects } from "../data/projects";
 
 function SignalMap() {
@@ -66,7 +58,9 @@ function SignalMap() {
 }
 
 export default function Home() {
-  const homeProjects = projects.filter((project) => project.showOnHome !== false);
+  const deliveredClientProjectCount = projects.filter(
+    (project) => project.deliveredToClient,
+  ).length;
 
   return (
     <section className="page-shell py-10 sm:py-14">
@@ -113,76 +107,17 @@ export default function Home() {
         <SignalMap />
       </div>
 
-      <section className="mt-16 border-t border-bright/25 pt-8 sm:mt-20 sm:pt-10">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow mb-2">Selected work / 01—07</p>
-            <h2 className="text-3xl font-bold tracking-[-0.06em] text-bright sm:text-4xl">
-              Projects & client systems
+      <section className="mt-16 border-y border-bright/25 py-6 sm:mt-20 sm:py-8">
+        <div className="flex items-center gap-5 sm:gap-8">
+          <span className="font-mono text-6xl font-bold leading-none tracking-[-0.08em] text-bright sm:text-8xl">
+            {String(deliveredClientProjectCount).padStart(2, "0")}
+          </span>
+          <div className="border-l border-border-bright pl-5 sm:pl-8">
+            <p className="eyebrow mb-2">Client delivery record</p>
+            <h2 className="text-xl font-semibold tracking-tight text-bright sm:text-2xl">
+              Projects delivered to clients
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-foreground">
-              Real products and tools I’ve designed, built, and delivered for
-              clients, teams, and my capstone.
-            </p>
           </div>
-          <Link to="/projects" className={buttonVariants({ variant: "outline", size: "sm" })}>
-            Full project archive <ArrowRight aria-hidden="true" size={14} />
-          </Link>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {homeProjects.map((project, index) => (
-            <Card className="flex h-full flex-col rounded-none" key={project.title}>
-              <CardHeader className="pb-3">
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <span className="eyebrow text-[9px]">
-                    {String(index + 1).padStart(2, "0")} /{" "}
-                    {project.featured ? "Capstone" : "Project"}
-                  </span>
-                  <span aria-hidden="true" className="text-2xl">{project.emoji}</span>
-                </div>
-                <CardTitle className="text-lg">{project.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex-1">
-                <p className="text-xs leading-6 text-muted">{project.description}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span
-                      className="border border-border-bright/40 bg-background px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-foreground"
-                      key={tag}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </CardContent>
-              {(project.github || project.demo) && (
-                <CardFooter className="gap-2 pt-1">
-                  {project.github && (
-                    <a
-                      className={buttonVariants({ variant: "outline", size: "sm" })}
-                      href={project.github}
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      <Code2 aria-hidden="true" size={14} /> GitHub
-                    </a>
-                  )}
-                  {project.demo && (
-                    <a
-                      className={buttonVariants({ variant: "accent", size: "sm" })}
-                      href={project.demo}
-                      rel={project.demo.startsWith("http") ? "noreferrer" : undefined}
-                      target={project.demo.startsWith("http") ? "_blank" : undefined}
-                    >
-                      <ExternalLink aria-hidden="true" size={14} />
-                      {project.demoLabel ?? "Live Demo"}
-                    </a>
-                  )}
-                </CardFooter>
-              )}
-            </Card>
-          ))}
         </div>
       </section>
     </section>

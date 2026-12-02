@@ -7,7 +7,7 @@ export type Project = {
   demo?: string;
   demoLabel?: string;
   featured?: boolean;
-  showOnHome?: boolean;
+  deliveredToClient?: boolean;
 };
 
 export const projects: Project[] = [
@@ -37,7 +37,6 @@ export const projects: Project[] = [
       "Generative art canvas where users place stars and draw constellations, with drifting stars and shooting stars in the background.",
     tags: ["JavaScript", "Canvas API"],
     demo: "/constellation-studio.html",
-    showOnHome: false,
   },
   {
     emoji: "🌼",
@@ -45,7 +44,6 @@ export const projects: Project[] = [
     description: "Editorial-style web page with scroll-driven animation.",
     tags: ["HTML/CSS", "Editorial Design"],
     demo: "/maison-eclair.html",
-    showOnHome: false,
   },
   {
     emoji: "☀️",
@@ -62,6 +60,7 @@ export const projects: Project[] = [
       "Freelance scheduling system for a 5-person dermatology clinic team, supporting more than 3 service categories.",
     tags: ["React", "Node.js", "PostgreSQL"],
     demo: "/clinic-booking-demo.html",
+    deliveredToClient: true,
   },
   {
     emoji: "📋",
@@ -70,6 +69,7 @@ export const projects: Project[] = [
       "Freelance client management dashboard replacing spreadsheets and tracking 20+ clients with booking history.",
     tags: ["Web Application", "CRM", "Client Tracking"],
     demo: "/crm-dashboard-demo.html",
+    deliveredToClient: true,
   },
   {
     emoji: "📦",
@@ -78,6 +78,7 @@ export const projects: Project[] = [
       "Freelance reseller system that automated order status updates and email notifications, reducing manual follow-ups.",
     tags: ["Web Application", "Order Automation", "Notifications"],
     demo: "/order-tracking-demo.html",
+    deliveredToClient: true,
   },
   {
     emoji: "☕",
@@ -94,6 +95,5 @@ export const projects: Project[] = [
       "A dark-mode interactive canvas game about selecting rectangles of apples that add up to 10.",
     tags: ["JavaScript", "Canvas API", "Game"],
     demo: "/fruit-box-dark.html",
-    showOnHome: false,
   },
 ];

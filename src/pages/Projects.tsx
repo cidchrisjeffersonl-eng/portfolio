@@ -43,6 +43,15 @@ export default function Projects() {
                 project.featured ? "md:grid md:grid-cols-[1fr_0.86fr]" : ""
               }`}
             >
+              {project.demo && (
+                <a
+                  aria-label={`${project.demoLabel ?? "Live Demo"}: ${project.title}`}
+                  className="absolute inset-0 z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-amber"
+                  href={project.demo}
+                  rel={project.demo.startsWith("http") ? "noreferrer" : undefined}
+                  target={project.demo.startsWith("http") ? "_blank" : undefined}
+                />
+              )}
               <div className={`relative flex min-h-44 items-center justify-between overflow-hidden border-b border-bright/15 p-5 ${artThemes[index % artThemes.length]} ${project.featured ? "md:order-2 md:min-h-full" : ""}`}>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(23,32,25,0.12)_1px,transparent_1.5px)] bg-size-[16px_16px] opacity-60" />
                 <div className="absolute -right-10 -top-14 size-48 rounded-full border border-bright/20" />
@@ -58,7 +67,7 @@ export default function Projects() {
                   {project.tags[0]}
                 </span>
               </div>
-              <div className={`flex h-full flex-col ${project.featured ? "md:order-1" : ""}`}>
+              <div className={`relative z-30 flex h-full flex-col pointer-events-none ${project.featured ? "md:order-1" : ""}`}>
                 <CardHeader className="pb-2 pt-5">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="eyebrow text-[9px]">{project.featured ? "Capstone / featured" : "Project record"}</span>
@@ -79,7 +88,7 @@ export default function Projects() {
                     ))}
                   </div>
                 </CardContent>
-                <CardFooter className="gap-2 pt-1">
+                <CardFooter className="pointer-events-auto gap-2 pt-1">
                   {project.github && (
                     <a
                       href={project.github}
