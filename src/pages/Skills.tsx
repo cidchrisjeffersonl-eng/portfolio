@@ -75,8 +75,8 @@ export default function Skills() {
           return (
             <motion.div
               key={category.title}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 12 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ delay: (index % 3) * 0.05, duration: 0.25 }}
             >

@@ -35,7 +35,7 @@
   }
 
   html {
-    @apply scroll-smooth;
+    @apply scroll-auto;
   }
 
   body {
