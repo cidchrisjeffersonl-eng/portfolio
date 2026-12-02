@@ -95,8 +95,8 @@ export default function About() {
             <motion.article
               className="grid gap-3 border-b border-border py-5 sm:grid-cols-[42px_1fr]"
               key={item.id}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 8 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ delay: index * 0.05, duration: 0.25 }}
             >
