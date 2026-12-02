@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ecece2" />
+    <title>@ViewData["Title"] · Pocket Ledger</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" asp-area="" asp-page="/Index">CC / POCKET LEDGER</a>
+        <nav>PERSONAL FINANCE / LOCAL ONLY</nav>
+    </header>
+    <main role="main">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        Built with ASP.NET Core Razor Pages · C# / .NET 10
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

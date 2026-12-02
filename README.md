@@ -31,3 +31,16 @@ npm run build
 ```
 
 The production build runs TypeScript checks before Vite builds the site.
+
+## Standalone .NET project
+
+The portfolio also includes Pocket Ledger, a local-first C# / ASP.NET Core
+budget tracker under `projects/BudgetTracker`.
+
+```sh
+dotnet run --project projects/BudgetTracker/BudgetTracker.csproj
+```
+
+Budget entries are stored in the user's local application-data folder; the
+tracker does not connect to a bank or send entries to a third party. See the
+project README for details.

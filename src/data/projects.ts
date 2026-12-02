@@ -8,6 +8,8 @@ export type Project = {
   demoLabel?: string;
   featured?: boolean;
   deliveredToClient?: boolean;
+  forFun?: boolean;
+  status?: string;
 };
 
 export const projects: Project[] = [
@@ -20,6 +22,14 @@ export const projects: Project[] = [
     github: "https://github.com/cidchrisjeffersonl-eng/smart-feedback-analytics",
     demo: "/edupulse-ai-demo.html",
     featured: true,
+  },
+  {
+    emoji: "💸",
+    title: "Pocket Ledger",
+    description:
+      "Local-first personal budget tracker built with C# and ASP.NET Core Razor Pages. Records income and expenses, calculates monthly totals, and persists entries to a local JSON file. Functional local prototype; not deployed.",
+    tags: ["C#", ".NET 10", "ASP.NET Core", "JSON storage"],
+    status: "Local prototype",
   },
   {
     emoji: "👗",
@@ -37,6 +47,7 @@ export const projects: Project[] = [
       "Generative art canvas where users place stars and draw constellations, with drifting stars and shooting stars in the background.",
     tags: ["JavaScript", "Canvas API"],
     demo: "/constellation-studio.html",
+    forFun: true,
   },
   {
     emoji: "🌼",
@@ -44,6 +55,7 @@ export const projects: Project[] = [
     description: "Editorial-style web page with scroll-driven animation.",
     tags: ["HTML/CSS", "Editorial Design"],
     demo: "/maison-eclair.html",
+    forFun: true,
   },
   {
     emoji: "☀️",
@@ -95,5 +107,6 @@ export const projects: Project[] = [
       "A dark-mode interactive canvas game about selecting rectangles of apples that add up to 10.",
     tags: ["JavaScript", "Canvas API", "Game"],
     demo: "/fruit-box-dark.html",
+    forFun: true,
   },
 ];
